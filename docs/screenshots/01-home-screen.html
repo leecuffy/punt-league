@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Punt League - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            width: 430px;
+            height: 932px;
+            overflow: hidden;
+        }
+        .status-bar {
+            height: 54px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            padding-top: 10px;
+            font-size: 15px;
+        }
+        .header {
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border-bottom: 1px solid #D4AF37;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #D4AF37;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .balance {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            color: #fff;
+        }
+        .token-icon {
+            width: 24px;
+            height: 24px;
+            background: #D4AF37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #000;
+        }
+        .tabs {
+            display: flex;
+            padding: 16px 20px;
+            gap: 12px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #222;
+        }
+        .tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #1a1a1a;
+            color: #888;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .tab.active {
+            background: #D4AF37;
+            color: #000;
+        }
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100% - 240px);
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #D4AF37;
+        }
+        .event-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #222;
+        }
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .league-name {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .live-badge {
+            background: #ff0000;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .teams {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .team {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .odds-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .odds-btn {
+            flex: 1;
+            background: #2a2a2a;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 430px;
+            background: #0a0a0a;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 32px 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            font-size: 11px;
+        }
+        .nav-item.active {
+            color: #D4AF37;
+        }
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        .nav-item.active .nav-icon {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <span>9:41</span>
+        <span>📶 🔋</span>
+    </div>
+
+    <div class="header">
+        <h1>🏆 Punt League</h1>
+        <div class="balance">
+            <div class="token-icon">T</div>
+            <span>1,250 Tokens</span>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active">Soccer</div>
+        <div class="tab">Racing</div>
+        <div class="tab">News</div>
+    </div>
+
+    <div class="content">
+        <div class="section-title">🔴 Live Now</div>
+
+        <div class="event-card">
+            <div class="event-header">
+                <span class="league-name">Premier League</span>
+                <span class="live-badge">LIVE</span>
+            </div>
+            <div class="teams">
+                <div class="team">
+                    <span>Manchester United</span>
+                    <span style="color: #D4AF37; font-size: 20px;">2</span>
+                </div>
+                <div class="team">
+                    <span>Liverpool</span>
+                    <span style="color: #D4AF37; font-size: 20px;">1</span>
+                </div>
+            </div>
+            <div style="color: #888; font-size: 13px; margin-bottom: 8px;">72' - 2nd Half</div>
+            <div class="odds-container">
+                <div class="odds-btn">Home 2.10</div>
+                <div class="odds-btn">Draw 3.20</div>
+                <div class="odds-btn">Away 3.80</div>
+            </div>
+        </div>
+
+        <div class="section-title">⚡ Starting Soon</div>
+
+        <div class="event-card">
+            <div class="event-header">
+                <span class="league-name">La Liga</span>
+                <span style="color: #888; font-size: 12px;">Starts in 15m</span>
+            </div>
+            <div class="teams">
+                <div class="team">
+                    <span>Real Madrid</span>
+                </div>
+                <div class="team">
+                    <span>Barcelona</span>
+                </div>
+            </div>
+            <div class="odds-container">
+                <div class="odds-btn">Home 2.25</div>
+                <div class="odds-btn">Draw 3.10</div>
+                <div class="odds-btn">Away 3.20</div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-header">
+                <span class="league-name">Championship</span>
+                <span style="color: #888; font-size: 12px;">Starts in 1h</span>
+            </div>
+            <div class="teams">
+                <div class="team">
+                    <span>Leeds United</span>
+                </div>
+                <div class="team">
+                    <span>Sheffield Wed</span>
+                </div>
+            </div>
+            <div class="odds-container">
+                <div class="odds-btn">Home 1.90</div>
+                <div class="odds-btn">Draw 3.40</div>
+                <div class="odds-btn">Away 4.20</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon"></div>
+            <span>Home</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon" style="background: #666;"></div>
+            <span>My Bets</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon" style="background: #666;"></div>
+            <span>Leagues</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon" style="background: #666;"></div>
+            <span>Profile</span>
+        </div>
+    </div>
+</body>
+</html>

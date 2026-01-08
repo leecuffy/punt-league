@@ -1,0 +1,91 @@
+/* Global CSS for mobile web display fixes */
+
+/* Mobile viewport fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS specific fixes */
+  html, body, #root {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Fix for mobile address bar issues */
+html {
+  height: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Prevent overscroll bounce on mobile */
+body {
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix for mobile keyboard issues */
+input, textarea {
+  font-size: 16px !important;
+}
+
+/* Prevent zoom on mobile inputs */
+@media screen and (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Disable text selection on interactive elements */
+button, a, .touchable {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling */
+* {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Fix for ScrollView on mobile */
+.scrollview {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Mobile responsive max-width for centered content */
+@media screen and (min-width: 429px) {
+  #root {
+    max-width: 428px;
+    margin: 0 auto;
+  }
+}
+
+/* Loading state styles */
+.expo-loading {
+  background: #000000;
+  color: #D4AF37;
+}

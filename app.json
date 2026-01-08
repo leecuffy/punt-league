@@ -1,0 +1,121 @@
+{
+  "expo": {
+    "name": "Punt League",
+    "slug": "punt-league",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "puntleague",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "description": "Social betting game with virtual tokens. Compete with friends in leagues, bet on live sports, and climb the leaderboards. Features horse racing, football betting, achievements, and daily rewards.",
+    "primaryColor": "#D4AF37",
+    "privacy": "public",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "privacyPolicyUrl": "https://leecuffy.github.io/puntleague-legal/privacy.html",
+    "termsOfServiceUrl": "https://leecuffy.github.io/puntleague-legal/terms.html",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.puntleague.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "This app uses the camera to scan QR codes for league invitations and share bet slips.",
+        "NSPhotoLibraryUsageDescription": "This app accesses your photo library to share bet screenshots.",
+        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you.",
+        "GADApplicationIdentifier": "ca-app-pub-9673386711290863~8217723090",
+        "SKAdNetworkItems": [
+          {
+            "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          }
+        ]
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "appStoreUrl": "https://apps.apple.com/app/punt-league/idXXXXXXXXXX"
+    },
+    "android": {
+      "package": "com.puntleague.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#000000"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
+        "com.google.android.gms.permission.AD_ID"
+      ],
+      "config": {
+        "googleMobileAdsAppId": "ca-app-pub-9673386711290863~1177672027"
+      },
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.puntleague.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "backgroundColor": "#000000",
+      "themeColor": "#D4AF37",
+      "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    },
+    "notification": {
+      "icon": "./assets/images/icon.png",
+      "color": "#D4AF37"
+    },
+    "hooks": {
+      "postPublish": []
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser",
+      "expo-facebook",
+      "expo-tracking-transparency",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-9673386711290863~1177672027",
+          "iosAppId": "ca-app-pub-9673386711290863~8217723090"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/images/icon.png",
+          "imageWidth": 200
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "EXPO_PUBLIC_SUPABASE_URL": "https://fixupnjlcfkdbjehkbjk.supabase.co",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpeHVwbmpsY2ZrZGJqZWhrYmprIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NzY1ODIsImV4cCI6MjA4MDQ1MjU4Mn0.ItqO7EIqmKqmCqpTL3bqel9lrwFbGo-GXNyhC8aKkQo",
+      "router": {},
+      "eas": {
+        "projectId": "edf8f8a1-b22b-49f8-b813-f9807048b6f4"
+      }
+    },
+    "owner": "leecuffy"
+  }
+}

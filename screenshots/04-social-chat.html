@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punt League - League Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            width: 430px;
+            height: 932px;
+            overflow: hidden;
+        }
+        .status-bar {
+            height: 54px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            padding-top: 10px;
+            font-size: 15px;
+        }
+        .header {
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border-bottom: 1px solid #D4AF37;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .back-btn {
+            font-size: 24px;
+            color: #D4AF37;
+        }
+        .header-info {
+            flex: 1;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .header-subtitle {
+            font-size: 13px;
+            color: #888;
+        }
+        .messages {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100% - 190px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .message {
+            display: flex;
+            gap: 12px;
+        }
+        .message.own {
+            flex-direction: row-reverse;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .message-content {
+            max-width: 70%;
+        }
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .message.own .message-header {
+            flex-direction: row-reverse;
+        }
+        .username {
+            font-size: 13px;
+            font-weight: 600;
+            color: #D4AF37;
+        }
+        .timestamp {
+            font-size: 11px;
+            color: #666;
+        }
+        .message-bubble {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid #333;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        .message.own .message-bubble {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4C542 100%);
+            color: #000;
+            border: none;
+        }
+        .bet-card-message {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 1px solid #D4AF37;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+        .bet-header {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .bet-selection {
+            font-size: 14px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 4px;
+        }
+        .bet-details {
+            font-size: 12px;
+            color: #aaa;
+            display: flex;
+            justify-content: space-between;
+        }
+        .reaction-bar {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .reaction {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .message.own .reaction-bar {
+            justify-content: flex-end;
+        }
+        .input-container {
+            position: fixed;
+            bottom: 0;
+            width: 430px;
+            background: #0a0a0a;
+            border-top: 1px solid #222;
+            padding: 12px 20px 32px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .input {
+            flex: 1;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 24px;
+            font-size: 15px;
+        }
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .system-message {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <span>9:41</span>
+        <span>📶 🔋</span>
+    </div>
+
+    <div class="header">
+        <div class="back-btn">‹</div>
+        <div class="header-info">
+            <h1>Weekend Warriors</h1>
+            <div class="header-subtitle">42 members • 28 online</div>
+        </div>
+    </div>
+
+    <div class="messages">
+        <div class="system-message">
+            🏆 League started • Saturday, 10:00 AM
+        </div>
+
+        <div class="message">
+            <div class="avatar">👤</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">BetMaster</span>
+                    <span class="timestamp">10:15 AM</span>
+                </div>
+                <div class="message-bubble">
+                    Who else is backing Man United today? 🔴
+                </div>
+                <div class="reaction-bar">
+                    <div class="reaction">🔥 3</div>
+                    <div class="reaction">⚽ 2</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message">
+            <div class="avatar">👤</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">Sarah_M</span>
+                    <span class="timestamp">10:18 AM</span>
+                </div>
+                <div class="message-bubble">
+                    Just placed this beauty! 💎
+                </div>
+                <div class="bet-card-message">
+                    <div class="bet-header">Accumulator Bet</div>
+                    <div class="bet-selection">Man Utd + Real Madrid + Bayern</div>
+                    <div class="bet-details">
+                        <span>250 Tokens</span>
+                        <span style="color: #D4AF37;">@ 8.50</span>
+                    </div>
+                </div>
+                <div class="reaction-bar">
+                    <div class="reaction">🎯 5</div>
+                    <div class="reaction">💪 2</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message own">
+            <div class="avatar" style="background: #D4AF37; color: #000;">👤</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">You</span>
+                    <span class="timestamp">10:22 AM</span>
+                </div>
+                <div class="message-bubble">
+                    Going with Liverpool! They're in great form 🔥
+                </div>
+            </div>
+        </div>
+
+        <div class="message">
+            <div class="avatar">👤</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">John_89</span>
+                    <span class="timestamp">10:25 AM</span>
+                </div>
+                <div class="message-bubble">
+                    Bold choice! Good luck mate 👍
+                </div>
+            </div>
+        </div>
+
+        <div class="system-message">
+            ⚽ Man United vs Liverpool kicks off in 5 minutes
+        </div>
+
+        <div class="message">
+            <div class="avatar">👤</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">LuckyPunter</span>
+                    <span class="timestamp">10:55 AM</span>
+                </div>
+                <div class="message-bubble">
+                    Here we go! Let's get these wins 💰
+                </div>
+                <div class="reaction-bar">
+                    <div class="reaction">🚀 4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-container">
+        <input type="text" class="input" placeholder="Message Weekend Warriors...">
+        <div class="send-btn">➤</div>
+    </div>
+</body>
+</html>

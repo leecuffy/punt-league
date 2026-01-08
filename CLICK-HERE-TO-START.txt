@@ -1,0 +1,78 @@
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║         WELCOME TO PUNT LEAGUE BETTING APP!              ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+👉 TO START YOUR APP:
+
+1. Find the file called:   START-APP.bat
+2. Double-click it
+3. Wait 2-3 minutes (first time only)
+4. Press W when you see the menu
+5. Browser opens automatically!
+
+─────────────────────────────────────────────────────────────
+
+⚠️ IF THAT DOESN'T WORK:
+
+Step 1: Open Command Prompt HERE
+   - Click in the address bar at the top of this folder
+   - Type: cmd
+   - Press Enter
+
+Step 2: Run these two commands:
+   npm install
+   npm run dev
+
+Step 3: Press W when you see the menu
+
+─────────────────────────────────────────────────────────────
+
+📱 WHAT IS THIS APP?
+
+Punt League is a sports betting simulator with:
+  ✓ Horse racing
+  ✓ Soccer betting
+  ✓ Virtual tokens
+  ✓ Leagues & competitions
+  ✓ Chat features
+  ✓ Achievements
+
+Everything is FREE - uses virtual tokens only!
+
+─────────────────────────────────────────────────────────────
+
+🆘 NEED NODE.JS?
+
+If you see "npm is not recognized":
+1. Go to: https://nodejs.org
+2. Click the big green button (LTS version)
+3. Install it
+4. Restart computer
+5. Try again!
+
+─────────────────────────────────────────────────────────────
+
+✅ WHAT TO DO AFTER IT STARTS:
+
+1. Create an account (you'll be made admin automatically)
+2. Get 1000 free tokens
+3. Browse races and matches
+4. Place your first bet!
+
+─────────────────────────────────────────────────────────────
+
+📖 MORE HELP:
+
+Open these files for detailed guides:
+  - WINDOWS_EASY_START.md
+  - START_HERE.md
+  - QUICK_SETUP.md
+
+─────────────────────────────────────────────────────────────
+
+Your app is fully configured and ready to go!
+Just double-click START-APP.bat to begin!
+
+═══════════════════════════════════════════════════════════════

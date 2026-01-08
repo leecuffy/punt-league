@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punt League - Leaderboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            width: 430px;
+            height: 932px;
+            overflow: hidden;
+        }
+        .status-bar {
+            height: 54px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            padding-top: 10px;
+            font-size: 15px;
+        }
+        .header {
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border-bottom: 1px solid #D4AF37;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #D4AF37;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .league-name {
+            font-size: 16px;
+            color: #888;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #222;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+        }
+        .podium {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 24px;
+            gap: 12px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+        }
+        .podium-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .podium-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #F4C542);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+            border: 3px solid #D4AF37;
+        }
+        .podium-item.first .podium-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 32px;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+        }
+        .podium-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .podium-tokens {
+            font-size: 14px;
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        .podium-stand {
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #D4AF37;
+            border-radius: 8px 8px 0 0;
+            padding: 12px 0;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .podium-item.first .podium-stand {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        .podium-item.second .podium-stand {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            opacity: 0.8;
+        }
+        .podium-item.third .podium-stand {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            opacity: 0.6;
+        }
+        .leaderboard-list {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100% - 500px);
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #222;
+        }
+        .rank {
+            font-size: 20px;
+            font-weight: 700;
+            color: #666;
+            width: 32px;
+            text-align: center;
+        }
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .user-info {
+            flex: 1;
+        }
+        .username {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .user-stats {
+            font-size: 12px;
+            color: #888;
+        }
+        .tokens {
+            font-size: 18px;
+            font-weight: 700;
+            color: #D4AF37;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 430px;
+            background: #0a0a0a;
+            border-top: 1px solid #222;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 32px 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            font-size: 11px;
+        }
+        .nav-item.active {
+            color: #D4AF37;
+        }
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background: #666;
+            border-radius: 4px;
+        }
+        .nav-item.active .nav-icon {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <span>9:41</span>
+        <span>📶 🔋</span>
+    </div>
+
+    <div class="header">
+        <h1>🏆 Leaderboard</h1>
+        <div class="league-name">Weekend Warriors League</div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-value">42</div>
+            <div class="stat-label">Players</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">3d 12h</div>
+            <div class="stat-label">Remaining</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">287</div>
+            <div class="stat-label">Total Bets</div>
+        </div>
+    </div>
+
+    <div class="podium">
+        <div class="podium-item second">
+            <div class="podium-avatar">🥈</div>
+            <div class="podium-name">Sarah_M</div>
+            <div class="podium-tokens">+825</div>
+            <div class="podium-stand">2</div>
+        </div>
+        <div class="podium-item first">
+            <div class="podium-avatar">🥇</div>
+            <div class="podium-name">BetMaster</div>
+            <div class="podium-tokens">+1,420</div>
+            <div class="podium-stand">1</div>
+        </div>
+        <div class="podium-item third">
+            <div class="podium-avatar">🥉</div>
+            <div class="podium-name">John_89</div>
+            <div class="podium-tokens">+650</div>
+            <div class="podium-stand">3</div>
+        </div>
+    </div>
+
+    <div class="leaderboard-list">
+        <div class="list-item">
+            <div class="rank">4</div>
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <div class="username">LuckyPunter</div>
+                <div class="user-stats">12 Bets • 58% Win Rate</div>
+            </div>
+            <div class="tokens">+450</div>
+        </div>
+
+        <div class="list-item">
+            <div class="rank">5</div>
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <div class="username">FootyFan</div>
+                <div class="user-stats">8 Bets • 62% Win Rate</div>
+            </div>
+            <div class="tokens">+320</div>
+        </div>
+
+        <div class="list-item" style="border: 2px solid #D4AF37;">
+            <div class="rank" style="color: #D4AF37;">8</div>
+            <div class="avatar" style="background: #D4AF37; color: #000;">👤</div>
+            <div class="user-info">
+                <div class="username">You</div>
+                <div class="user-stats">15 Bets • 53% Win Rate</div>
+            </div>
+            <div class="tokens">+180</div>
+        </div>
+
+        <div class="list-item">
+            <div class="rank">9</div>
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <div class="username">RacingKing</div>
+                <div class="user-stats">6 Bets • 50% Win Rate</div>
+            </div>
+            <div class="tokens">+95</div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>Home</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>My Bets</span>
+        </div>
+        <div class="nav-item active">
+            <div class="nav-icon"></div>
+            <span>Leagues</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>Profile</span>
+        </div>
+    </div>
+</body>
+</html>
